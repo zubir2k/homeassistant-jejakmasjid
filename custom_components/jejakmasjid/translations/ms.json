@@ -1,0 +1,108 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "description": "Masjid dan surau berdekatan untuk setiap orang yang mempunyai lokasi GPS dan untuk zon Rumah anda, daripada peta komuniti Jejak Masjid.",
+        "data": {
+          "radius": "Radius carian",
+          "scan_interval": "Selang kemas kini"
+        },
+        "data_description": {
+          "radius": "Jauh mana di sekitar setiap orang dan Rumah untuk dicari, dalam km (1 hingga 5; Jejak Masjid mengehadkan carian pada 5 km).",
+          "scan_interval": "Kekerapan, dalam minit, untuk menyemak lokasi semua orang. Jejak Masjid hanya ditanya semula apabila seseorang meninggalkan kawasan carian terdahulu (sehingga 5 km lebar, dikongsi oleh semua) atau selepas sehari."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Tidak dapat menghubungi Jejak Masjid. Semak sambungan internet anda dan cuba lagi."
+    },
+    "abort": {
+      "already_configured": "Jejak Masjid sudah disediakan. Hanya satu tika dibenarkan.",
+      "single_instance_allowed": "Jejak Masjid sudah disediakan. Hanya satu tika dibenarkan."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Pilihan Jejak Masjid",
+        "data": {
+          "radius": "Radius carian",
+          "scan_interval": "Selang kemas kini"
+        },
+        "data_description": {
+          "radius": "Jauh mana di sekitar setiap orang dan Rumah untuk dicari, dalam km (1 hingga 5; Jejak Masjid mengehadkan carian pada 5 km).",
+          "scan_interval": "Kekerapan, dalam minit, untuk menyemak lokasi semua orang. Jejak Masjid hanya ditanya semula apabila seseorang meninggalkan kawasan carian terdahulu (sehingga 5 km lebar, dikongsi oleh semua) atau selepas sehari."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "nearest": {
+        "name": "Masjid atau surau terdekat {who}"
+      },
+      "nearest_distance": {
+        "name": "Jarak terdekat {who}"
+      },
+      "nearest_masjid": {
+        "name": "Masjid terdekat {who}"
+      },
+      "nearest_surau": {
+        "name": "Surau terdekat {who}"
+      },
+      "count": {
+        "name": "Tempat berdekatan {who}"
+      }
+    }
+  },
+  "selector": {
+    "place_type": {
+      "options": {
+        "masjid": "Masjid",
+        "surau": "Surau",
+        "madrasah": "Madrasah",
+        "other": "Lain-lain"
+      }
+    }
+  },
+  "services": {
+    "find_nearby": {
+      "name": "Cari berdekatan",
+      "description": "Menyenaraikan masjid dan surau di sekitar seseorang, zon atau titik, yang terdekat dahulu.",
+      "fields": {
+        "entity_id": {
+          "name": "Entiti",
+          "description": "Orang, penjejak peranti atau zon untuk dicari di sekitarnya. Lalai kepada Rumah."
+        },
+        "latitude": {
+          "name": "Latitud",
+          "description": "Cari di sekitar titik ini dan bukannya entiti."
+        },
+        "longitude": {
+          "name": "Longitud",
+          "description": "Cari di sekitar titik ini dan bukannya entiti."
+        },
+        "radius": {
+          "name": "Radius",
+          "description": "Radius carian dalam km (1 hingga 5)."
+        },
+        "type": {
+          "name": "Jenis",
+          "description": "Hanya paparkan jenis tempat ini."
+        },
+        "limit": {
+          "name": "Had",
+          "description": "Bilangan tempat maksimum untuk dipaparkan."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "no_location": {
+      "message": "{entity_id} tiada lokasi GPS."
+    },
+    "cannot_connect": {
+      "message": "Tidak dapat menghubungi Jejak Masjid."
+    }
+  }
+}
