@@ -12,7 +12,6 @@ from homeassistant.config_entries import (
     ConfigFlowResult,
     OptionsFlow,
 )
-from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.selector import (
@@ -39,13 +38,10 @@ from .const import (
     CONF_RADIUS,
     DEFAULT_DATA_SOURCE,
     DEFAULT_RADIUS,
-    DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     HEALTH_URL,
     MAX_RADIUS,
-    MAX_SCAN_INTERVAL,
     MIN_RADIUS,
-    MIN_SCAN_INTERVAL,
     USER_AGENT,
 )
 
@@ -56,30 +52,23 @@ RADIUS_SELECTOR = NumberSelector(
         min=MIN_RADIUS, max=MAX_RADIUS, step=1, mode=NumberSelectorMode.SLIDER, unit_of_measurement="km"
     )
 )
-INTERVAL_SELECTOR = NumberSelector(
-    NumberSelectorConfig(
-        min=MIN_SCAN_INTERVAL, max=MAX_SCAN_INTERVAL, step=1, mode=NumberSelectorMode.BOX, unit_of_measurement="min"
-    )
-)
 
 
 DATA_SOURCE_SELECTOR = TextSelector(TextSelectorConfig(type=TextSelectorType.TEXT))
 
 
-def _schema(radius: int, interval: int) -> vol.Schema:
+def _schema(radius: int) -> vol.Schema:
     return vol.Schema(
         {
             vol.Required(CONF_RADIUS, default=radius): RADIUS_SELECTOR,
-            vol.Required(CONF_SCAN_INTERVAL, default=interval): INTERVAL_SELECTOR,
         }
     )
 
 
-def _options_schema(radius: int, interval: int, data_source: str = DEFAULT_DATA_SOURCE) -> vol.Schema:
+def _options_schema(radius: int, data_source: str = DEFAULT_DATA_SOURCE) -> vol.Schema:
     return vol.Schema(
         {
             vol.Required(CONF_RADIUS, default=radius): RADIUS_SELECTOR,
-            vol.Required(CONF_SCAN_INTERVAL, default=interval): INTERVAL_SELECTOR,
             vol.Optional(CONF_DATA_SOURCE, default=data_source): DATA_SOURCE_SELECTOR,
         }
     )
@@ -88,7 +77,6 @@ def _options_schema(radius: int, interval: int, data_source: str = DEFAULT_DATA_
 def _clean(user_input: dict[str, Any]) -> dict[str, int]:
     return {
         CONF_RADIUS: int(user_input[CONF_RADIUS]),
-        CONF_SCAN_INTERVAL: int(user_input[CONF_SCAN_INTERVAL]),
     }
 
 
@@ -138,10 +126,7 @@ class JejakMasjidConfigFlow(ConfigFlow, domain=DOMAIN):
         user_input = user_input or {}
         return self.async_show_form(
             step_id="user",
-            data_schema=_schema(
-                user_input.get(CONF_RADIUS, DEFAULT_RADIUS),
-                user_input.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
-            ),
+            data_schema=_schema(user_input.get(CONF_RADIUS, DEFAULT_RADIUS)),
             errors=errors,
         )
 
@@ -189,7 +174,6 @@ class JejakMasjidOptionsFlow(OptionsFlow):
             step_id="settings",
             data_schema=_options_schema(
                 opts.get(CONF_RADIUS, DEFAULT_RADIUS),
-                opts.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL),
                 opts.get(CONF_DATA_SOURCE, DEFAULT_DATA_SOURCE),
             ),
         )
