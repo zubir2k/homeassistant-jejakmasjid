@@ -4,12 +4,10 @@
       "user": {
         "description": "Masjid dan surau berdekatan untuk setiap orang yang mempunyai lokasi GPS dan untuk zon Rumah anda, daripada peta komuniti Jejak Masjid.",
         "data": {
-          "radius": "Radius carian",
-          "scan_interval": "Selang kemas kini"
+          "radius": "Radius carian"
         },
         "data_description": {
-          "radius": "Jauh mana di sekitar setiap orang dan Rumah untuk dicari, dalam km (1 hingga 5; Jejak Masjid mengehadkan carian pada 5 km).",
-          "scan_interval": "Kekerapan, dalam minit, untuk menyemak lokasi semua orang. Jejak Masjid hanya ditanya semula apabila seseorang meninggalkan kawasan carian terdahulu (sehingga 5 km lebar, dikongsi oleh semua) atau selepas sehari."
+          "radius": "Jauh mana di sekitar setiap orang dan Rumah untuk dicari, dalam km (1 hingga 5; Jejak Masjid mengehadkan carian pada 5 km)."
         }
       }
     },
@@ -26,12 +24,10 @@
       "init": {
         "title": "Pilihan Jejak Masjid",
         "data": {
-          "radius": "Radius carian",
-          "scan_interval": "Selang kemas kini"
+          "radius": "Radius carian"
         },
         "data_description": {
-          "radius": "Jauh mana di sekitar setiap orang dan Rumah untuk dicari, dalam km (1 hingga 5; Jejak Masjid mengehadkan carian pada 5 km).",
-          "scan_interval": "Kekerapan, dalam minit, untuk menyemak lokasi semua orang. Jejak Masjid hanya ditanya semula apabila seseorang meninggalkan kawasan carian terdahulu (sehingga 5 km lebar, dikongsi oleh semua) atau selepas sehari."
+          "radius": "Jauh mana di sekitar setiap orang dan Rumah untuk dicari, dalam km (1 hingga 5; Jejak Masjid mengehadkan carian pada 5 km)."
         }
       }
     }

@@ -1,10 +1,9 @@
 """Tests for Jejak Masjid config and options flows."""
 from __future__ import annotations
 
-from unittest.mock import AsyncMock, patch
+from unittest.mock import patch
 
 from homeassistant import config_entries
-from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
 
@@ -20,6 +19,7 @@ async def test_user_flow_success(hass: HomeAssistant) -> None:
     assert result["type"] == FlowResultType.FORM
     assert result["step_id"] == "user"
     assert result["errors"] == {}
+    assert "scan_interval" not in result["data_schema"].schema
 
     with patch(
         "custom_components.jejakmasjid.config_flow._async_can_connect",
@@ -27,13 +27,13 @@ async def test_user_flow_success(hass: HomeAssistant) -> None:
     ):
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
-            {CONF_RADIUS: 4, CONF_SCAN_INTERVAL: 10},
+            {CONF_RADIUS: 4},
         )
 
     assert result["type"] == FlowResultType.CREATE_ENTRY
     assert result["title"] == "Jejak Masjid"
     assert result["data"] == {}
-    assert result["options"] == {CONF_RADIUS: 4, CONF_SCAN_INTERVAL: 10}
+    assert result["options"] == {CONF_RADIUS: 4}
 
 
 async def test_user_flow_cannot_connect(hass: HomeAssistant) -> None:
@@ -48,7 +48,7 @@ async def test_user_flow_cannot_connect(hass: HomeAssistant) -> None:
     ):
         result = await hass.config_entries.flow.async_configure(
             result["flow_id"],
-            {CONF_RADIUS: 3, CONF_SCAN_INTERVAL: 5},
+            {CONF_RADIUS: 3},
         )
 
     assert result["type"] == FlowResultType.FORM
@@ -63,7 +63,7 @@ async def test_user_flow_single_instance(hass: HomeAssistant) -> None:
         title="Jejak Masjid",
         unique_id=DOMAIN,
         data={},
-        options={CONF_RADIUS: 3, CONF_SCAN_INTERVAL: 5},
+        options={CONF_RADIUS: 3},
     )
     entry.add_to_hass(hass)
 
@@ -75,23 +75,24 @@ async def test_user_flow_single_instance(hass: HomeAssistant) -> None:
 
 
 async def test_options_flow(hass: HomeAssistant) -> None:
-    """Test options flow to update radius and interval."""
+    """Test options flow to update radius without scan_interval."""
     entry = MockConfigEntry(
         domain=DOMAIN,
         title="Jejak Masjid",
         unique_id=DOMAIN,
         data={},
-        options={CONF_RADIUS: 3, CONF_SCAN_INTERVAL: 5},
+        options={CONF_RADIUS: 3},
     )
     entry.add_to_hass(hass)
 
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] == FlowResultType.FORM
     assert result["step_id"] == "init"
+    assert "scan_interval" not in result["data_schema"].schema
 
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
-        {CONF_RADIUS: 5, CONF_SCAN_INTERVAL: 15},
+        {CONF_RADIUS: 5},
     )
     assert result["type"] == FlowResultType.CREATE_ENTRY
-    assert result["data"] == {CONF_RADIUS: 5, CONF_SCAN_INTERVAL: 15}
+    assert result["data"] == {CONF_RADIUS: 5}

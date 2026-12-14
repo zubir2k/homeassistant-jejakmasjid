@@ -7,7 +7,6 @@ import logging
 from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_SCAN_INTERVAL
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.storage import Store
@@ -76,9 +75,7 @@ class JejakMasjidCoordinator(DataUpdateCoordinator[dict[str, dict[str, Any]]]):
             _LOGGER,
             config_entry=entry,
             name="Jejak Masjid",
-            update_interval=timedelta(
-                minutes=entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
-            ),
+            update_interval=timedelta(minutes=DEFAULT_SCAN_INTERVAL),
         )
         self.radius: int = int(entry.options.get(CONF_RADIUS, DEFAULT_RADIUS))
         self.reach_km: float = max(MIN_REFETCH_KM, FETCH_RADIUS_KM - self.radius)
