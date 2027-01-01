@@ -151,9 +151,16 @@ data:
 
 This is an **unofficial, community-developed** integration. While built with the gracious blessing and API support from the Jejak Masjid developer, it is not an official product of or formally affiliated with Lonasoft. Please do not contact the Jejak Masjid app support team for Home Assistant integration issues, open an issue on this repository instead.
 
-## Join the Community
+## 📢 Join us
 
-- 🇲🇾 **Home Assistant Malaysia** on [Facebook](https://www.facebook.com/groups/homeassistantmalaysia)
+<a href="https://home-assistant.my">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://home-assistant.my/badge/ha-malaysia-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://home-assistant.my/badge/ha-malaysia.png">
+    <img alt="Home Assistant Malaysia" src="https://home-assistant.my/badge/ha-malaysia.png" width="240">
+  </picture>
+</a>
+
 - 💬 **Home Assistant** [Community Forum](https://community.home-assistant.io/t/custom-integration-jejak-masjid-nearby-mosque-musolla-surau-finder-for-home-assistant/1035858)
 
 ---
